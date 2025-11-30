@@ -19,14 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import eu.jpereira.trainings.designpatterns.behavioral.observer.event.ApplianceEvent;
-import eu.jpereira.trainings.designpatterns.behavioral.observer.observers.ApplianceEventObservable;
 import eu.jpereira.trainings.designpatterns.behavioral.observer.observers.ApplianceEventObserver;
 
-/**
- * @author windows
- * 
- * TODO Exercise: Implement the methods from {@link ApplianceEventObservable} here in this class
- */ 
 public abstract class AbstractEventMapper implements EventMapper {
 
 	private List<ApplianceEventObserver> observers;

@@ -15,12 +15,9 @@
  */
 package eu.jpereira.trainings.designpatterns.creational.builder;
 
-import java.util.Iterator;
-
 import eu.jpereira.trainings.designpatterns.creational.builder.json.JSONReportBody;
 import eu.jpereira.trainings.designpatterns.creational.builder.model.Report;
 import eu.jpereira.trainings.designpatterns.creational.builder.model.SaleEntry;
-import eu.jpereira.trainings.designpatterns.creational.builder.model.SoldItem;
 import eu.jpereira.trainings.designpatterns.creational.builder.xml.XMLReportBody;
 
 /**
@@ -46,7 +43,6 @@ public class ReportAssembler {
 	public Report getReport(String type) {
 		Report report = new Report();
 
-		// Algorithms to build the body objects are different
 		if (type.equals("JSON")) {
 			JSONReportBuilder builder = new JSONReportBuilder();
 			JSONReportBody reportBody = builder.buildReport(this.saleEntry);

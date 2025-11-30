@@ -6,15 +6,11 @@ import eu.jpereira.trainings.designpatterns.creational.builder.json.JSONReportBo
 import eu.jpereira.trainings.designpatterns.creational.builder.model.SaleEntry;
 import eu.jpereira.trainings.designpatterns.creational.builder.model.SoldItem;
 
-/**
- * Builder for JSON report bodies.
- */
 public class JSONReportBuilder {
 
     public JSONReportBody buildReport(SaleEntry saleEntry) {
         JSONReportBody reportBody = new JSONReportBody();
 
-        // Add customer info
         reportBody.addContent("sale:{customer:{");
         reportBody.addContent("name:\"");
         reportBody.addContent(saleEntry.getCustomer().getName());
@@ -22,7 +18,6 @@ public class JSONReportBuilder {
         reportBody.addContent(saleEntry.getCustomer().getPhone());
         reportBody.addContent("\"}");
 
-        // add array of items
         reportBody.addContent(",items:[");
         Iterator<SoldItem> it = saleEntry.getSoldItems().iterator();
         while (it.hasNext()) {

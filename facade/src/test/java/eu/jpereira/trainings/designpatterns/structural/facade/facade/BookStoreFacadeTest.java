@@ -34,7 +34,6 @@ public class BookStoreFacadeTest extends AbstractClientTest {
 
 	@Test
 	public void testPlaceOrder() {
-		// Dummy literals
 		String isbn = "123";
 		String customerId = "wall-e";
 		Book dummyBook = new Book(isbn);
@@ -42,19 +41,15 @@ public class BookStoreFacadeTest extends AbstractClientTest {
 		Order dummyOrder = new Order();
 		DispatchReceipt dummyDispatchReceipt = new DispatchReceipt();
 
-		// prepate SUT
 		BookstoreFacade facade = createFacade();
 
-		// Prepare stubs
 		when(bookService.findBookByISBN(isbn)).thenReturn(dummyBook);
 		when(customerService.findCustomerById(customerId)).thenReturn(dummyCustomer);
 		when(orderingService.createOrder(dummyCustomer, dummyBook)).thenReturn(dummyOrder);
 		when(warehouseService.dispatch(dummyOrder)).thenReturn(dummyDispatchReceipt);
 
-		// Exercise SUT
 		facade.placeOrder(customerId, isbn);
 
-		// Verify behavior
 		verify(warehouseService).dispatch(dummyOrder);
 		verify(customerNotificationService).notifyClient(dummyDispatchReceipt);
 
@@ -64,17 +59,15 @@ public class BookStoreFacadeTest extends AbstractClientTest {
 	 * @return
 	 */
 	protected BookstoreFacade createFacade() {
-		// Create an instance of the facade implementation
+
 		BookstoreFacadeImpl impl = new BookstoreFacadeImpl();
-		
-		// Set the mock dependencies
+
 		impl.setCustomerService(customerService);
 		impl.setBookService(bookService);
 		impl.setOrderingService(orderingService);
 		impl.setCustomerNotificationService(customerNotificationService);
 		impl.setWharehouseService(warehouseService);
 		
-		// Return the configured facade
 		return impl;
 	}
 }

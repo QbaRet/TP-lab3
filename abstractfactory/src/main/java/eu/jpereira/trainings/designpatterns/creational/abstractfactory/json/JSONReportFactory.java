@@ -5,9 +5,6 @@ import eu.jpereira.trainings.designpatterns.creational.abstractfactory.ReportFac
 import eu.jpereira.trainings.designpatterns.creational.abstractfactory.ReportFooter;
 import eu.jpereira.trainings.designpatterns.creational.abstractfactory.ReportHeader;
 
-/**
- * Concrete factory that creates JSON report elements.
- */
 public class JSONReportFactory implements ReportFactory {
 
     @Override

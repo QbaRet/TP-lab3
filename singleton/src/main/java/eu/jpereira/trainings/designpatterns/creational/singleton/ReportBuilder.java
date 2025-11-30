@@ -28,18 +28,14 @@ import eu.jpereira.trainings.designpatterns.creational.singleton.crwaling.SiteCr
  * 
  */
 public final class ReportBuilder {
-
-	// Instance variables
+	
 	private Map<String, StringBuffer> sitesContens;
 
 	private SiteCrawler siteCrawler;
 
-	// Class variables
-	// Single instance
 	private static volatile ReportBuilder instance;
 	private static List<String> configuredSites;
 
-	// Class initializer block
 	static {
 
 		configuredSites = new ArrayList<String>();
@@ -52,24 +48,16 @@ public final class ReportBuilder {
 		initiatlize();
 	}
 
-	/**
-	 * Very time consuming initialize method...
-	 */
 	private void initiatlize() {
 
-		//defer it to an factory method
 		this.siteCrawler = createSiteCrawler();
 		
-		// Now crawl some pre-defined sites
 		for (String url : configuredSites) {
 			this.siteCrawler.withURL(url);
 		}
 		try {
 			this.setSitesContens(this.siteCrawler.crawl().packSiteContens());
 		} catch (CannotCrawlException e) {
-			// this singleton instance is in very bad shape... what wiil you do?
-			// I cannot recover from this and this instance will be useless to
-			// clients...
 			throw new RuntimeException("Could not load sites:" + e.getMessage());
 		}
 

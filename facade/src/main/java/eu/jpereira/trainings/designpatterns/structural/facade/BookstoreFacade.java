@@ -15,10 +15,6 @@
  */
 package eu.jpereira.trainings.designpatterns.structural.facade;
 
-/**
- * @author windows
- *
- */
 public interface BookstoreFacade {
 
 	/**

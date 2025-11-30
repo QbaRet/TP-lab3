@@ -15,24 +15,9 @@
  */
 package eu.jpereira.trainings.designpatterns.behavioral.observer.observers;
 
-/**
- * @author windows
- * 
- */
 public interface ApplianceEventObservable {
 
-	/**
-	 * Add an observer to the list of object to be notified on ne events
-	 * 
-	 * @param observer
-	 */
 	void addObserver(ApplianceEventObserver observer);
 
-	/**
-	 * Remove an {@link ApplianceEventObserver} from the observers
-	 * 
-	 * @param observer
-	 */
 	void removeObserver(ApplianceEventObserver observer);
-
 }

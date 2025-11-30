@@ -17,18 +17,7 @@ package eu.jpereira.trainings.designpatterns.behavioral.observer.observers;
 
 import eu.jpereira.trainings.designpatterns.behavioral.observer.event.ApplianceEvent;
 
-/**
- * The Observer
- * @author windows
- * 
- */
 public interface ApplianceEventObserver {
 
-	/**
-	 * Called whenever the {@link ApplianceEventObservable}, to which this
-	 * {@link ApplianceEventObserver} is attached, has a new {@link ApplianceEvent}
-	 * 
-	 * @param event
-	 */
 	void onApplianceEvent(ApplianceEvent event);
 }

@@ -21,7 +21,6 @@ import java.util.List;
  * 
  */
 public abstract class Shape {
-	// The shape coordinates
 	private int x;
 	private int y;
 
